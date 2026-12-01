@@ -7,12 +7,14 @@
 
     <title>Sistema de Controle de Compras</title>
 
-    <link rel="stylesheet" href="adegastyle.css">
+   <link rel="stylesheet" href="/css/adegastyle.css">
+<link rel="stylesheet" href="/css/tema-vinho.css">
 </head>
 
 <body>
 
     <header class="topbar">
+<img src="/imagens/logo-adega-file.png" alt="Adega Filé" class="logo-topbar">
 
         <h1>Sistema de Controle de Compras</h1>
 
@@ -21,10 +23,11 @@
         </div>
 
         <nav id="menuPrincipal">
-            <a href="index.html">Registrar Compra</a>
+            <a href="index.html" aria-current="page">Registrar Compra</a>
             <a href="cadastros.html">Cadastros</a>
             <a href="editar-excluir.html">Editar / Excluir</a>
             <a href="historico.html">Histórico</a>
+            <a href="configuracoes.html">Configurações</a>
             <a href="#" id="btnLogout">Sair</a>
         </nav>
 
@@ -92,6 +95,7 @@
                 type="number"
                 id="quantidade"
                 min="1"
+                max="10000"
                 step="1"
                 inputmode="numeric"
                 placeholder="Ex: 30"
@@ -531,19 +535,18 @@
                 );
 
 
-            if (!produtoId) {
+           const produtoValido = Array.from(
+    selectProduto.options
+).some(option =>
+    option.value !== '' &&
+    Number(option.value) === produtoId
+);
 
-                alert(
-                    'Selecione um produto.'
-                );
-
-                marcarCampoInvalido(
-                    selectProduto
-                );
-
-                return;
-
-            }
+if (!produtoId || !produtoValido) {
+    alert('Selecione um produto válido.');
+    marcarCampoInvalido(selectProduto);
+    return;
+}
 
 
             const produtoNome =
@@ -568,11 +571,13 @@
                 !Number.isFinite(
                     quantidadeValor
                 ) ||
-                quantidadeValor <= 0
+                !Number.isSafeInteger(quantidadeValor) ||
+                quantidadeValor < 1 ||
+                quantidadeValor > 10000
             ) {
 
                 alert(
-                    'Informe uma quantidade válida.'
+                    'Informe uma quantidade inteira entre 1 e 10000.'
                 );
 
                 marcarCampoInvalido(
@@ -706,7 +711,9 @@
                 !Number.isFinite(
                     quantidadeNova
                 ) ||
-                quantidadeNova <= 0
+                !Number.isSafeInteger(quantidadeNova) ||
+                quantidadeNova < 1 ||
+                quantidadeNova > 10000
             ) {
 
                 itensCompra[indice].subtotal =
@@ -952,6 +959,9 @@
                         '1';
 
 
+                    inputQuantidade.max =
+                        '10000';
+
                     inputQuantidade.step =
                         '1';
 
@@ -1194,11 +1204,13 @@
                     !Number.isFinite(
                         quantidadeItem
                     ) ||
-                    quantidadeItem <= 0
+                    !Number.isSafeInteger(quantidadeItem) ||
+                quantidadeItem < 1 ||
+                quantidadeItem > 10000
                 ) {
 
                     alert(
-                        `Quantidade inválida para o produto ${item.produto}.`
+                        `A quantidade de ${item.produto} deve ser um número inteiro entre 1 e 10000.`
                     );
 
                     return false;
@@ -2063,7 +2075,7 @@
     </script>
 
 
-    <script src="auth.js"></script>
+   <script src="/js/auth.js"></script>
 
 </body>
 
